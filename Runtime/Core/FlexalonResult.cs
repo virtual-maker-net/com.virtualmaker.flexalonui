@@ -71,6 +71,15 @@ namespace Flexalon
             hideFlags = HideFlags.HideInInspector;
         }
 
+#if UNITY_EDITOR
+        void OnValidate()
+        {
+            // Undo on a prefab instance restores the hide flags of the prefab asset, which are usually unset.
+            // Hide again before the inspector rebuilds, or it can drop the body of another component's editor.
+            hideFlags = HideFlags.HideInInspector;
+        }
+#endif
+
 #if UNITY_UI
         private FlexalonNode _node;
 

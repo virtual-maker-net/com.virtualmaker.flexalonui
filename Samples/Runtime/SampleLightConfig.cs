@@ -14,11 +14,7 @@ namespace Flexalon.Samples
             var light = GetComponent<Light>();
             if (light)
             {
-#if UNITY_6000_0_OR_NEWER
-                var renderPipeline = GraphicsSettings.defaultRenderPipeline;
-#else
-                var renderPipeline = GraphicsSettings.renderPipelineAsset;
-#endif
+                var renderPipeline = GraphicsSettings.currentRenderPipeline;
                 if (renderPipeline?.GetType().Name.Contains("HDRenderPipelineAsset") ?? false)
                 {
                     light.intensity =  HDRPIntensity;

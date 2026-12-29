@@ -18,7 +18,8 @@ namespace Flexalon.Editor
         private static readonly string _examples = "https://github.com/afarchy/flexalon-examples";
         // private static readonly string _proxima = "https://www.unityproxima.com?utm_source=pxmenu";
         // private static readonly string _buildalon = "https://www.buildalon.com?utm_source=fxmenu";
-        private static readonly string _bindables = "https://www.bindables.dev?utm_source=fxmenu";
+        private static readonly string _flexalon2WhatsNew = "https://www.flexalon.com/docs/whatsNew?utm_source=fxmenu";
+        private static readonly string _flexalon2CardGuid = "fe8a7c119ee242fb8425b4ab3005420a";
 
         private static readonly string _showOnStartKey = "FlexalonMenu_ShowOnStart";
         private static readonly string _versionKey = "FlexalonMenu_Version";
@@ -29,9 +30,9 @@ namespace Flexalon.Editor
         private GUIStyle _versionStyle;
         private GUIStyle _boldStyle;
         private GUIStyle _semiboldStyle;
-        private GUIStyle _moreToolsButtonStyle;
         private GUIStyle _moreLayoutsStyle;
-        private GUIStyle _bindablesStyle;
+        private GUIStyle _flexalon2Style;
+        private GUIStyle _flexalon2BoxStyle;
 
         private static ShowOnStart _showOnStart;
         private static readonly string[] _showOnStartOptions = {
@@ -141,11 +142,15 @@ namespace Flexalon.Editor
             _bodyStyle.stretchWidth = false;
             _bodyStyle.richText = true;
 
-            _bindablesStyle = FlexalonGUI.CreateStyle(FlexalonGUI.HexColor("#03FF74"));
-            _bindablesStyle.fontStyle = FontStyle.Bold;
-            _bindablesStyle.margin.left = 10;
-            _bindablesStyle.margin.top = 10;
-            _bindablesStyle.stretchWidth = true;
+            _flexalon2Style = FlexalonGUI.CreateStyle(Color.white);
+            _flexalon2Style.fontStyle = FontStyle.Bold;
+            _flexalon2Style.fontSize = 18;
+            _flexalon2Style.margin.left = 20;
+            _flexalon2Style.margin.top = 10;
+            _flexalon2Style.stretchWidth = false;
+
+            _flexalon2BoxStyle = new GUIStyle(EditorStyles.helpBox);
+            _flexalon2BoxStyle.padding = new RectOffset(10, 20, 10, 15);
 
             _boldStyle = new GUIStyle(_bodyStyle);
             _boldStyle.fontStyle = FontStyle.Bold;
@@ -179,17 +184,6 @@ namespace Flexalon.Editor
 
             _versionStyle = new GUIStyle(EditorStyles.label);
             _versionStyle.padding.right = 10;
-
-            _moreToolsButtonStyle = new GUIStyle(_buttonStyle);
-            _moreToolsButtonStyle.normal.background = Texture2D.blackTexture;
-            _moreToolsButtonStyle.hover.background = Texture2D.blackTexture;
-            _moreToolsButtonStyle.focused.background = Texture2D.blackTexture;
-            _moreToolsButtonStyle.active.background = Texture2D.blackTexture;
-            _moreToolsButtonStyle.padding.left = 0;
-            _moreToolsButtonStyle.padding.right = 0;
-            _moreToolsButtonStyle.padding.bottom = 0;
-            _moreToolsButtonStyle.padding.top = 0;
-            _moreToolsButtonStyle.margin.bottom = 20;
 
             _moreLayoutsStyle = new GUIStyle(_buttonStyle);
             _moreLayoutsStyle.normal.background = new Texture2D(1, 1);
@@ -291,6 +285,57 @@ namespace Flexalon.Editor
             EditorGUILayout.Space();
         }
 
+        private void Flexalon2Promotion()
+        {
+            FlexalonGUI.Vertical(_flexalon2BoxStyle, () =>
+            {
+                EditorGUILayout.BeginHorizontal();
+                {
+                    GUILayout.Space(10);
+                    var cardRect = GUILayoutUtility.GetRect(360, 240, GUILayout.ExpandWidth(false));
+                    var card = AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(_flexalon2CardGuid));
+                    if (card)
+                    {
+                        GUI.DrawTexture(cardRect, card, ScaleMode.ScaleToFit);
+                    }
+
+                    EditorGUIUtility.AddCursorRect(cardRect, MouseCursor.Link);
+                    if (Event.current.type == EventType.MouseUp && cardRect.Contains(Event.current.mousePosition))
+                    {
+                        Application.OpenURL(_website);
+                        Event.current.Use();
+                    }
+                }
+                EditorGUILayout.EndHorizontal();
+
+                GUILayout.Label("Flexalon 2 is here!", _flexalon2Style);
+                EditorGUILayout.Space();
+                Bullet("- <b>Table Layout</b>: Rows, columns, and layers that fit.");
+                Bullet("- <b>Card Layout</b>: Fan cards in a hand or on a table.");
+                Bullet("- <b>Masonry Layout</b>: Pack mixed sizes into columns.");
+                Bullet("- <b>Virtualization</b>: Scroll huge data sets efficiently.");
+                Bullet("- <b>Interactable Slots</b>: Drag, swap, and replace items in slots.");
+                Bullet("- <b>Layout Animator</b>: Animate between layout states.");
+                Bullet("- <b>Faster Updates</b>: Only the layout work a change needs.");
+                Bullet("- Plus every Flexalon 1 layout and tool.");
+                EditorGUILayout.Space();
+                EditorGUILayout.Space();
+
+                EditorGUILayout.BeginHorizontal();
+                {
+                    GUILayout.Space(10);
+                    LinkButton("Get Flexalon 2", _website, _moreLayoutsStyle, 150);
+                    GUILayout.Space(10);
+                    LinkButton("See What's New", _flexalon2WhatsNew, _moreLayoutsStyle, 150);
+
+                    GUILayout.FlexibleSpace();
+                }
+                EditorGUILayout.EndHorizontal();
+
+                GUILayout.Space(5);
+            });
+        }
+
         private void OnGUI()
         {
             InitStyles();
@@ -330,14 +375,6 @@ namespace Flexalon.Editor
                         }
                     }
 
-                    GUILayout.FlexibleSpace();
-                    GUILayout.Label("More Tools", _boldStyle);
-                    if (FlexalonGUI.ImageButton("c046a6da3c79639458bc9e72f5adc2ee", 165, (int)(165 * 0.667f)))
-                    {
-                        Application.OpenURL(_bindables);
-                    }
-
-                    EditorGUIUtility.AddCursorRect(GUILayoutUtility.GetLastRect(), MouseCursor.Link);
                 }
                 GUILayout.EndVertical();
 
@@ -347,27 +384,16 @@ namespace Flexalon.Editor
                 {
                     _scrollPosition = GUILayout.BeginScrollView(_scrollPosition);
 
+                    Flexalon2Promotion();
+
+                    EditorGUILayout.Space();
+                    EditorGUILayout.Space();
+
                     GUILayout.Label("Thank you for using Flexalon!", _boldStyle);
 
                     EditorGUILayout.Space();
 
                     GUILayout.Label("You're invited to join the Discord community for support and feedback. Let us know how to make Flexalon better for you!", _bodyStyle);
-
-                    EditorGUILayout.Space();
-                    EditorGUILayout.Space();
-
-                    FlexalonGUI.Vertical(EditorStyles.helpBox, () =>
-                    {
-                        GUILayout.Label("Unveiling our new tool for Unity developers:", _bodyStyle);
-                        EditorGUILayout.Space();
-                        if (FlexalonGUI.Link("Bindables: Reactive Unity Programming!", _bindablesStyle))
-                        {
-                            Application.OpenURL(_bindables);
-                        }
-                        EditorGUILayout.Space();
-                        GUILayout.Label("Bindables is a reactive framework for managing your game state and syncing it to UI and gameplay. Easily bind to lists, dictionaries, derived state, animations, intervals, events, and even URIs.", _bodyStyle);
-                        EditorGUILayout.Space();
-                    });
 
                     EditorGUILayout.Space();
                     EditorGUILayout.Space();

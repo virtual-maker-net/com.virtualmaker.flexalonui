@@ -1,5 +1,16 @@
 # Changelog
 
+## Version 4.5
+
+- **AI Assistant Skill**: Added a skill under `AIAssistantSkills/flexalon` that helps Unity AI Assistant and other AI agents build layouts with Flexalon.
+- **Undo Fix**: Fixed the Flexalon Object inspector going blank after undoing a change on a prefab instance.
+
+## Version 4.4.3
+
+- **Flexalon 2 is here!** Check out the new Flexalon 2 section on the Start Screen (Tools/Flexalon/Start Screen).
+- Unity 6.7 compatibility: Flexalon and Flexalon Templates no longer trigger Unity 6.7's static cleanup analyzer warnings (UAL0010/UAL0013) when domain reload is disabled.
+- Fix samples and templates using Built-in materials and lighting in URP/HDRP projects that assign the render pipeline per quality level instead of in Graphics settings, such as new Unity 6.7 URP projects.
+
 ## Version 4.4.2
 
 - Unity 6.5 compatibility fixes for Flexalon and Flexalon Templates.

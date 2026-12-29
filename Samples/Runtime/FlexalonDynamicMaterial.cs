@@ -22,11 +22,7 @@ namespace Flexalon.Samples
             UpdateMeshRenderer();
             if (_meshRenderer)
             {
-#if UNITY_6000_0_OR_NEWER
-                var renderPipeline = GraphicsSettings.defaultRenderPipeline;
-#else
-                var renderPipeline = GraphicsSettings.renderPipelineAsset;
-#endif
+                var renderPipeline = GraphicsSettings.currentRenderPipeline;
                 if (renderPipeline?.GetType().Name.Contains("HDRenderPipelineAsset") ?? false)
                 {
                     _meshRenderer.sharedMaterial = HDRP;
